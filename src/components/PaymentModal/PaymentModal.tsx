@@ -51,6 +51,7 @@ export const PaymentModal = ({
   const {
     register,
     handleSubmit,
+    setValue,
     watch,
     formState: { errors },
   } = useForm<PaymentFormData>({
@@ -173,7 +174,7 @@ export const PaymentModal = ({
                 <div className="card-brand-logos">
                   {isVisa && (
                     <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Visa_Inc._logo_%282021%E2%80%93present%29.svg/640px-Visa_Inc._logo_%282021%E2%80%93present%29.svg.png"
                       alt="Visa"
                       className="brand-logo"
                     />
@@ -215,7 +216,16 @@ export const PaymentModal = ({
                   type="text"
                   placeholder="08/28"
                   maxLength={5}
-                  {...register("expiryDate")}
+                  {...register("expiryDate", {
+                    onChange: (e) => {
+                      let value = e.target.value.replace(/\D/g, "");
+                      if (value.length > 2) {
+                        value =
+                          value.substring(0, 2) + "/" + value.substring(2, 4);
+                      }
+                      setValue("expiryDate", value);
+                    },
+                  })}
                   className={errors.expiryDate ? "input-error" : ""}
                 />
                 {errors.expiryDate && (

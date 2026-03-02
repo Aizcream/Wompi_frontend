@@ -16,7 +16,7 @@ export const Navbar = () => {
       <div className="home-nav-content">
         <div className="home-nav-left">
           <a
-            href="https://docs.wompi.co/en/docs/"
+            href="https://docs.wompi.co/docs/colombia/inicio-rapido/"
             target="_blank"
             rel="noopener noreferrer"
             className="nav-link desktop-only"

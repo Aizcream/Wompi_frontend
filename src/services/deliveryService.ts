@@ -23,7 +23,7 @@ export const getDeliveryByTransactionId = async (
 ): Promise<Delivery | null> => {
   try {
     const response = await axios.get(
-      `${API_URL}/deliveries/track/${transactionId}`,
+      `${API_URL}deliveries/track/${transactionId}`,
     );
     return response.data.data;
   } catch (error: any) {
