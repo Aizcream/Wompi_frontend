@@ -8,12 +8,14 @@
 
 /* Main Content */
 .main-content {
-  width: 100%;
+  box-sizing: border-box;
   max-width: 1200px;
-  margin: -6rem auto 0;
+  margin-inline: auto;
+  margin-top: -6rem;
   padding: 3rem 2rem;
   position: relative;
   z-index: 20;
+  overflow: hidden;
 }
 
 /* Filter Tabs */
@@ -61,8 +63,10 @@
 .products-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.5rem;
   width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 @media (min-width: 640px) {

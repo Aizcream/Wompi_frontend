@@ -1,21 +1,22 @@
 .pc-wrapper {
   background-color: #ffffff;
   border-radius: 0.75rem;
-  border: 1px solid #e4e4e7;
   padding: 1rem;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
   border: 2px solid transparent;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .pc-wrapper:hover {
   border-color: #dfff61; /* accent color */
   box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  transform: scale(1.02);
+    0 8px 16px -4px rgba(0, 0, 0, 0.1),
+    0 4px 8px -2px rgba(0, 0, 0, 0.06);
+  transform: translateY(-4px);
 }
 
 .pc-image-container {
@@ -63,22 +64,27 @@
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 0.5rem;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .pc-title {
   font-weight: 600;
-  font-size: 1.125rem;
-  color: #2c2a29; /* dark */
+  font-size: 1rem;
+  color: #2c2a29;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-right: 0.5rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .pc-price {
   font-weight: 700;
-  color: #00825a; /* primary */
+  color: #00825a;
+  white-space: nowrap;
+  font-size: 0.9rem;
 }
 
 .pc-footer {
