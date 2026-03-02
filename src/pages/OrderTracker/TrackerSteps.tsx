@@ -6,8 +6,10 @@ interface Props {
 }
 
 export const TrackerSteps = ({ delivery }: Props) => {
-  const statuses = ["PENDING", "SHIPPED", "DELIVERED"];
-  const currentIndex = statuses.indexOf(delivery.status);
+  const statuses = ["PENDING", "PREPARING", "IN_TRANSIT", "DELIVERED"];
+  let currentIndex = statuses.indexOf(delivery.status);
+  // treat RETURNS or LOST differently but for tracking let's cap at delivered or pending if unknown.
+  if (currentIndex === -1) currentIndex = 0;
 
   const steps = [
     {
@@ -21,8 +23,9 @@ export const TrackerSteps = ({ delivery }: Props) => {
       statusText: "En Preparación",
       desc: "Tu pedido está siendo empacado con cuidado.",
       dateStr: new Date(delivery.createdAt).toLocaleDateString("es-CO"),
-      isCompleted: currentIndex >= 0,
-      isActive: delivery.status === "PENDING",
+      isCompleted: currentIndex >= 1,
+      isActive:
+        delivery.status === "PENDING" || delivery.status === "PREPARING",
     },
     {
       statusText: "Enviado",
@@ -30,8 +33,8 @@ export const TrackerSteps = ({ delivery }: Props) => {
       dateStr: delivery.updatedAt
         ? new Date(delivery.updatedAt).toLocaleDateString("es-CO")
         : "",
-      isCompleted: currentIndex >= 1,
-      isActive: delivery.status === "SHIPPED",
+      isCompleted: currentIndex >= 2,
+      isActive: delivery.status === "IN_TRANSIT",
       company: delivery.shippingCompany,
       trackingN: delivery.trackingNumber,
     },
@@ -41,7 +44,7 @@ export const TrackerSteps = ({ delivery }: Props) => {
       dateStr: delivery.updatedAt
         ? new Date(delivery.updatedAt).toLocaleDateString("es-CO")
         : "",
-      isCompleted: currentIndex >= 2,
+      isCompleted: currentIndex >= 3,
       isActive: delivery.status === "DELIVERED",
     },
   ];

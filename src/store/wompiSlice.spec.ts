@@ -31,6 +31,7 @@ describe("wompiSlice", () => {
     expect(initialState).toEqual({
       status: "idle",
       transaction: null,
+      trackingId: null,
       errorMessage: null,
     });
   });
@@ -64,6 +65,10 @@ describe("wompiSlice", () => {
       features: [],
       description: "A test laptop",
       stock: 10,
+      imageUrl: "test.png",
+      category: "electronics",
+      isActive: true,
+      createdAt: new Date().toISOString(),
     };
 
     const mockShippingInfo = {
@@ -92,6 +97,8 @@ describe("wompiSlice", () => {
       vi.mocked(wompiService.getAcceptanceTokens).mockResolvedValue({
         acceptanceToken: "acc_token_1",
         personalAuthToken: "per_auth_1",
+        privacyPermalink: "link",
+        personalDataPermalink: "link",
       });
       vi.mocked(wompiService.generateReference).mockReturnValue("ref_123");
       vi.mocked(wompiService.generateIntegritySignature).mockResolvedValue(
@@ -171,6 +178,7 @@ describe("wompiSlice", () => {
       const wompiState = store.getState().wompi;
       expect(wompiState.status).toBe("done");
       expect(wompiState.transaction).toEqual(mockFinalTransaction);
+      expect(wompiState.trackingId).toEqual("bak_123");
     });
 
     it("should handle error during payment flow", async () => {

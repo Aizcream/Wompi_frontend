@@ -3,7 +3,13 @@ import axios from "axios";
 export interface Delivery {
   id: string;
   transactionId: string;
-  status: "PENDING" | "SHIPPED" | "DELIVERED";
+  status:
+    | "PENDING"
+    | "PREPARING"
+    | "IN_TRANSIT"
+    | "DELIVERED"
+    | "RETURNED"
+    | "LOST";
   shippingCompany?: string;
   trackingNumber?: string;
   createdAt: string;

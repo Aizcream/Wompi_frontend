@@ -27,27 +27,21 @@ vi.mock("axios", () => {
 // or since it returns the exact same object reference in the mock we can just grab it.
 const mockWompiClient = axios.create();
 
-declare global {
-  interface Crypto {
-    subtle: SubtleCrypto;
-  }
-}
-
 describe("wompiService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    // Polyfill crypto for Node.js environment (jsdom doesn't have crypto.subtle by default in older versions,
-    // but in newer v8 or node it might. Let's provide a basic polyfill just in case or use the native one)
+    // Polyfill crypto for Node.js environment
     if (typeof globalThis.crypto === "undefined") {
+      // @ts-ignore
       const crypto = require("crypto");
-      globalThis.crypto = {
+      (globalThis as any).crypto = {
         subtle: {
-          digest: async (algorithm: string, data: Uint8Array) => {
+          digest: async (_algorithm: any, data: any) => {
             return crypto.createHash("sha256").update(data).digest();
           },
         },
-      } as any;
+      };
     }
   });
 

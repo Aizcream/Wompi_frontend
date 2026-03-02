@@ -42,6 +42,10 @@ describe("checkoutSlice reducer", () => {
       features: [],
       description: "A description",
       stock: 5,
+      imageUrl: "image.png",
+      category: "test",
+      isActive: true,
+      createdAt: new Date().toISOString(),
     };
     const actual = checkoutReducer(
       initialState,
@@ -93,6 +97,10 @@ describe("checkoutSlice reducer", () => {
         features: [],
         description: "",
         stock: 1,
+        imageUrl: "",
+        category: "test",
+        isActive: true,
+        createdAt: new Date().toISOString(),
       },
       selectedQuantity: 2,
       shippingInfo: {

@@ -62,7 +62,9 @@ export const OrderTracker = () => {
     switch (status) {
       case "PENDING":
         return { label: "En Preparación", color: "primary" };
-      case "SHIPPED":
+      case "PREPARING":
+        return { label: "En Preparación", color: "primary" };
+      case "IN_TRANSIT":
         return { label: "Enviado", color: "accent" };
       case "DELIVERED":
         return { label: "Entregado", color: "gray" };
