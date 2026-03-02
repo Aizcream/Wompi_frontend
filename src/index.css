@@ -1,4 +1,10 @@
 /* CSS Reset and Base Styles */
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 *,
 *::before,
 *::after {
