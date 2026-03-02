@@ -29,10 +29,16 @@ This is the frontend application for the Wompi technical test e-commerce applica
    npm run dev
    ```
 
+## Payment Gateway Test Data
+
+To test the payment checkout flow, use the following test credit card numbers provided by Wompi:
+
+- **Approved Transaction**: `4242424242424242` (Use any future expiration date like `12/30` and any 3-digit CVC like `123`)
+- **Declined Transaction**: `4111111111111111` (Use any future expiration date and any 3-digit CVC)
+
 ## Testing Requirements
 
 <img width="773" height="557" alt="Captura de pantalla 2026-03-02 095915" src="https://github.com/user-attachments/assets/db8d5b25-34fc-44c7-aa2f-4d0345d5d28d" />
-
 
 Test coverage focuses on Redux logic and API Services.
 
