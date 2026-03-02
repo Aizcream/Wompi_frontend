@@ -4,12 +4,12 @@ export const Hero = () => {
   return (
     <section className="hero-section">
       <div className="hero-content">
-        <h1 className="hero-title">
+        <h1 className="hero-title animate-on-load slide-up">
           ¡Explora nuestra
           <br />
           colección!
         </h1>
-        <p className="hero-subtitle">
+        <p className="hero-subtitle animate-on-load slide-up delay-200">
           Descubre los mejores productos en Wompi Shop y llévatelos al mejor
           precio!
         </p>

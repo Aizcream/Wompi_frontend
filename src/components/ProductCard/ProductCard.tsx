@@ -7,11 +7,19 @@ import "./ProductCard.css";
 interface ProductCardProps {
   product: Product;
   onBuy: (product: Product) => void;
+  index?: number;
 }
 
-export const ProductCard = ({ product, onBuy }: ProductCardProps) => {
+export const ProductCard = ({
+  product,
+  onBuy,
+  index = 0,
+}: ProductCardProps) => {
   return (
-    <div className="pc-wrapper">
+    <div
+      className="pc-wrapper animate-on-load slide-up"
+      style={{ animationDelay: `${500 + index * 100}ms` }}
+    >
       <div className="pc-image-container">
         <img
           src={

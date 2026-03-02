@@ -39,12 +39,13 @@ export const Home = () => {
       <Hero />
 
       <main className="main-content">
-        <div className="filter-tabs">
-          {tabs.map((tab) => (
+        <div className="filter-tabs animate-on-load slide-up delay-300">
+          {tabs.map((tab, index) => (
             <button
               key={tab}
               className={`filter-tab ${activeTab === tab ? "active" : ""}`}
               onClick={() => setActiveTab(tab)}
+              style={{ animationDelay: `${400 + index * 50}ms` }}
             >
               {tab}
             </button>
@@ -57,11 +58,12 @@ export const Home = () => {
           </div>
         ) : (
           <div className="products-grid">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 onBuy={handleBuy}
+                index={index}
               />
             ))}
           </div>
