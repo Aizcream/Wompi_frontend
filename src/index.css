@@ -1,0 +1,89 @@
+/* CSS Reset and Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Wompi Institutional Colors */
+  --wompi-verde-menta: #b0f2ae;
+  --wompi-verde-selva: #00825a;
+  --wompi-verde-lima: #dfff61;
+  --wompi-azul-cielo: #99d1fc;
+  --wompi-negro: #2c2a29;
+  --wompi-blanco: #fafafa;
+
+  /* App Theme Colors */
+  --primary: var(--wompi-verde-selva);
+  --primary-hover: #006b49;
+  --primary-foreground: var(--wompi-blanco);
+
+  --secondary: var(--wompi-verde-menta);
+  --secondary-foreground: var(--wompi-negro);
+
+  --accent: var(--wompi-verde-lima);
+  --info: var(--wompi-azul-cielo);
+
+  --destructive: #e7000b;
+  --success: var(--wompi-verde-selva);
+
+  --border: #e5e5e5;
+  --background: #f0f3fa; /* Light blueish background like the reference image */
+  --foreground: var(--wompi-negro);
+  --card: #ffffff;
+  --radius: 0.75rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+#root,
+#__next {
+  isolation: isolate;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}

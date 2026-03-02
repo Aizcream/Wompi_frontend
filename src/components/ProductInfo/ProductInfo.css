@@ -1,0 +1,18 @@
+/* Stock badge styles */
+.stock-badge {
+  margin-left: 1rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stock-badge.in-stock {
+  background-color: var(--secondary);
+  color: var(--wompi-verde-selva);
+}
+
+.stock-badge.out-of-stock {
+  background-color: var(--wompi-rojo);
+  color: white;
+}
