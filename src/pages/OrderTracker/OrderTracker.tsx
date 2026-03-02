@@ -5,7 +5,9 @@ import {
   type Delivery,
 } from "../../services/deliveryService";
 import { getBackendTransactionInfo } from "../../services/transactionService";
-import { Check, Truck, Search, ShoppingBag } from "lucide-react";
+import { Search, Truck } from "lucide-react";
+import { TrackerSteps } from "./TrackerSteps";
+import { TrackerSummary } from "./TrackerSummary";
 import "./OrderTracker.css";
 import wompiLogoLight from "../../assets/icons/Wompi_LogoPrincipal.svg";
 
@@ -52,7 +54,6 @@ export const OrderTracker = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // update URL parameter
     navigate(`/rastreo?id=${transactionId}`, { replace: true });
     trackDelivery(transactionId);
   };
@@ -60,120 +61,14 @@ export const OrderTracker = () => {
   const getStatusInfo = (status: Delivery["status"]) => {
     switch (status) {
       case "PENDING":
-        return {
-          label: "En Preparación",
-          dateLabel: "Pago procesado",
-          icon: Check,
-          color: "primary",
-        };
+        return { label: "En Preparación", color: "primary" };
       case "SHIPPED":
-        return {
-          label: "Enviado",
-          dateLabel: "En camino",
-          icon: Truck,
-          color: "accent",
-        };
+        return { label: "Enviado", color: "accent" };
       case "DELIVERED":
-        return {
-          label: "Entregado",
-          dateLabel: "Entregado el",
-          icon: Check,
-          color: "gray",
-        };
+        return { label: "Entregado", color: "gray" };
       default:
-        return {
-          label: "Desconocido",
-          dateLabel: "--",
-          icon: Check,
-          color: "gray",
-        };
+        return { label: "Desconocido", color: "gray" };
     }
-  };
-
-  const renderSteps = () => {
-    if (!delivery) return null;
-
-    // In a real scenario we'd track timestamps for these, mock it for now
-    const statuses = ["PENDING", "SHIPPED", "DELIVERED"];
-    const currentIndex = statuses.indexOf(delivery.status);
-
-    const steps = [
-      {
-        statusText: "Pago Recibido",
-        desc: "Tu pago ha sido procesado exitosamente.",
-        dateStr: new Date(delivery.createdAt).toLocaleDateString("es-CO"),
-        isCompleted: currentIndex >= 0 || delivery.status === "DELIVERED",
-        isActive: false,
-      },
-      {
-        statusText: "En Preparación",
-        desc: "Tu pedido está siendo empacado con cuidado.",
-        dateStr: new Date(delivery.createdAt).toLocaleDateString("es-CO"),
-        isCompleted: currentIndex >= 0,
-        isActive: delivery.status === "PENDING",
-      },
-      {
-        statusText: "Enviado",
-        desc: "El paquete ha salido de nuestro centro de distribución.",
-        dateStr: delivery.updatedAt
-          ? new Date(delivery.updatedAt).toLocaleDateString("es-CO")
-          : "",
-        isCompleted: currentIndex >= 1,
-        isActive: delivery.status === "SHIPPED",
-        company: delivery.shippingCompany,
-        trackingN: delivery.trackingNumber,
-      },
-      {
-        statusText: "Entregado",
-        desc: "El paquete ha llegado a tu dirección registrada.",
-        dateStr: delivery.updatedAt
-          ? new Date(delivery.updatedAt).toLocaleDateString("es-CO")
-          : "",
-        isCompleted: currentIndex >= 2,
-        isActive: delivery.status === "DELIVERED",
-      },
-    ];
-
-    return (
-      <div className="tracker-steps-container">
-        <h3 className="tracker-steps-title">Progreso del Envío</h3>
-        <div className="tracker-steps-timeline">
-          <div className="tracker-steps-line"></div>
-          {steps.map((s, i) => (
-            <div
-              key={i}
-              className={`tracker-step ${s.isCompleted ? "completed" : "pending"} ${s.isActive ? "active" : ""}`}
-            >
-              <div className="tracker-step-icon">
-                {s.isActive && !s.isCompleted ? (
-                  <div className="pulse-dot"></div>
-                ) : (
-                  <Check size={16} />
-                )}
-              </div>
-              <div className="tracker-step-content">
-                <h4 className="step-title">{s.statusText}</h4>
-                <p className="step-desc">{s.desc}</p>
-                {s.isCompleted && <p className="step-date">{s.dateStr}</p>}
-
-                {s.company && (
-                  <div className="step-shipping-info">
-                    <p>
-                      Transportadora: <strong>{s.company}</strong>
-                    </p>
-                    {s.trackingN && (
-                      <p>
-                        Guía: <strong>{s.trackingN}</strong>
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
   };
 
   return (
@@ -252,7 +147,7 @@ export const OrderTracker = () => {
                   </h2>
                   <p className="status-updated">
                     Última actualización:{" "}
-                    {new Date(delivery.updatedAt).toLocaleDateString()}
+                    {new Date(delivery.updatedAt).toLocaleDateString("es-CO")}
                   </p>
                 </div>
                 <div className="status-current-right">
@@ -261,56 +156,14 @@ export const OrderTracker = () => {
                 </div>
               </div>
 
-              {renderSteps()}
+              <TrackerSteps delivery={delivery} />
             </div>
 
             <div className="tracker-results-sidebar">
-              <div className="tracker-summary-card">
-                <h3 className="summary-title">Resumen del Pedido</h3>
-                {transaction?.items &&
-                  transaction.items.map((item: any, idx: number) => (
-                    <div key={idx} className="summary-product">
-                      <div className="summary-img">
-                        <img
-                          src={
-                            item.product?.imageUrl || "https://placehold.co/100"
-                          }
-                          alt="product"
-                        />
-                      </div>
-                      <div>
-                        <h4 className="summary-product-name">
-                          {item.product?.name || "Producto"}
-                        </h4>
-                        <p className="summary-product-qty">
-                          Qty: {item.quantity}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-
-                <div className="summary-totals">
-                  <div className="summary-row">
-                    <span>Subtotal</span>
-                    <span>${transaction?.amount || 0}</span>
-                  </div>
-                  <div className="summary-row">
-                    <span>Envío</span>
-                    <span className="text-green">Gratis</span>
-                  </div>
-                </div>
-                <div className="summary-total-final">
-                  <span>Total</span>
-                  <span className="total-price">
-                    ${transaction?.amount || 0}
-                  </span>
-                </div>
-
-                <button onClick={() => navigate("/")} className="buy-again-btn">
-                  <ShoppingBag size={20} />
-                  Comprar de nuevo
-                </button>
-              </div>
+              <TrackerSummary
+                transaction={transaction}
+                onContinueShopping={() => navigate("/")}
+              />
             </div>
           </div>
         )}
